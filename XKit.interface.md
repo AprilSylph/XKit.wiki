@@ -18,7 +18,7 @@ In the past, each XKit extension individually used jQuery selectors to get infor
 
 ## Posts
 
-<a name="get_posts" href="XKit.interface.md#get_posts">#</a> XKit.interface.**get_posts**(_without_tag_, _mine_)
+XKit.interface.**get_posts**(_without_tag_, _mine_)
 
 If without_tag is empty, all posts are returned. If it's not, posts NOT containing that tag will be returned. Use this to add a tag to the posts you've already processed.
 
@@ -36,7 +36,7 @@ $(posts).each(function() {
 });
 ```
 
-<a name="post" href="XKit.interface.md#post">#</a> XKit.interface.**post**(_post_)
+XKit.interface.**post**(_post_)
 
 Takes a post object (ie: `this`).
 
@@ -80,7 +80,7 @@ $(posts).each(function() {
 
 This will get all the posts that is owned by the user, and turn the text posts red.
 
-<a name="find_post" href="XKit.interface.md#find_post">#</a> XKit.interface.**find_post**(_post_id_)
+XKit.interface.**find_post**(_post_id_)
 
 Wrapper for `XKit.interface.post()`. Supply the `post_id` , and if the post is in the dashboard, a Post Object will be returned. If not, a new object with the `error` set to `true` will be returned.
 
@@ -97,7 +97,7 @@ if (post.error == false) {
 
 ## Adding buttons
 
-<a name="create_control_button" href="XKit.interface.md#create_control_button">#</a> XKit.interface.**create_control_button**(_class_name_, _icon_, _text_, _func_, _ok_icon_)
+XKit.interface.**create_control_button**(_class_name_, _icon_, _text_, _func_, _ok_icon_)
 
 Called once to instantiate a button. Pick a `class_name` that is unique, supply a base64-encoded image string for `icon`, a `text` for the button, and the function to be called when the user clicks the button. You must call this first before adding buttons to posts. `ok_icon` should be a green version of the icon, to be used with `completed_control_button()`.
 
@@ -109,7 +109,7 @@ XKit.interface.create_control_button("xkit-quick-tags", this.button_icon, "Quick
 });
 ```
 
-<a name="add_control_button" href="XKit.interface.md#add_control_button">#</a> XKit.interface.**add_control_button**(_post_, _class_name_, _additional_)
+XKit.interface.**add_control_button**(_post_, _class_name_, _additional_)
 
 Called for each post to which to add the button. `post` is the post object, `class_name` is the button's unique ID, and `additional` can be used to add data to the button.
 
@@ -137,21 +137,21 @@ $(posts).each(function() {
 });
 ```
 
-<a name="disable_control_button" href="XKit.interface.md#disable_control_button">#</a> XKit.interface.**disable_control_button**(_obj_, _disabled_)
+XKit.interface.**disable_control_button**(_obj_, _disabled_)
 
 Turns the button into a disabled one. The callback won't be called if `disabled` is `true`.
 
-<a name="switch_control_button" href="XKit.interface.md#switch_control_button">#</a> XKit.interface.**switch_control_button**(_obj_, _working_)
+XKit.interface.**switch_control_button**(_obj_, _working_)
 
 Makes the button show the spinning "working" icon. The callback won't be called while working is `true`. Call this when you will be doing stuff like fetching a page and let them know you are working, or when you don't want the user to click on a button twice.
 
-<a name="completed_control_button" href="XKit.interface.md#completed_control_button">#</a> XKit.interface.**completed_control_button**(_obj_, _will_be_green_)
+XKit.interface.**completed_control_button**(_obj_, _will_be_green_)
 
 Turns the button into a green one. Callback will still fire if the user clicks on it. Checs for class `xkit-interface-completed` if you don't want the user to use your button again.
 
 ## Authorization
 
-<a name="form_key" href="XKit.interface.md#form_key">#</a> XKit.interface.**form_key**()
+XKit.interface.**form_key**()
 
 Returns the form key, used to authorize some transactions by Tumblr.
 
@@ -159,7 +159,7 @@ Returns the form key, used to authorize some transactions by Tumblr.
 
 Just like Post Listener, executes functions when the user opens a new post / manual reblogging window. Each function is executed once on each window open.
 
-<a name="pl_add" href="XKit.interface.md#pl_add">#</a> XKit.interface.post_window_listener.**add**(_id_, _function_)
+XKit.interface.post_window_listener.**add**(_id_, _function_)
 
 Add a new function to execute on each window open. You must specify an ID for the function.
 
@@ -169,7 +169,7 @@ Example usage:
 XKit.interface.post_window_listener.add("quick_tags", XKit.extensions.quick_tags.post_window);
 ```
 
-<a name="pl_remove" href="XKit.interface.md#pl_remove">#</a> XKit.interface.post_window_listener.**remove**(_id_)
+XKit.interface.post_window_listener.**remove**(_id_)
 
 Removes function from the list.
 
@@ -183,7 +183,7 @@ XKit.interface.post_window_listener.remove("quick_tags");
 
 Lets you manipulate or get information from Manual Reblogging / New Post Window.
 
-<a name="pw_state" href="XKit.interface.md#pw_state">#</a> XKit.interface.post_window.**state**()
+XKit.interface.post_window.**state**()
 
 Returns an object, with the following booleans:
 
@@ -201,7 +201,7 @@ if (state.queue) {
 }
 ```
 
-<a name="pw_add_tag" href="XKit.interface.md#pw_add_tag">#</a> XKit.interface.post_window.**add_tag**(_tag_)
+XKit.interface.post_window.**add_tag**(_tag_)
 
 Tag can be an array or a string. Appends it to the tags list on the window.
 
@@ -211,15 +211,15 @@ Example usage:
 XKit.interface.post_window.add_tag("Hello!"); // will add #Hello! to the post.
 ```
 
-<a name="pw_tag_exists" href="XKit.interface.md#pw_tag_exists">#</a> XKit.interface.post_window.**tag_exists**(_tag_)
+XKit.interface.post_window.**tag_exists**(_tag_)
 
 Returns `true` if the tag exists.
 
-<a name="pw_remove_tag" href="XKit.interface.md#pw_remove_tag">#</a> XKit.interface.post_window.**remove_tag**(_tag_)
+XKit.interface.post_window.**remove_tag**(_tag_)
 
 Removes specified tag from the post.
 
-<a name="pw_blog" href="XKit.interface.md#pw_blog">#</a> XKit.interface.post_window.**blog**()
+XKit.interface.post_window.**blog**()
 
 Returns the URL of the blog the post is going to get posted to.
 
@@ -231,11 +231,11 @@ if (XKit.interface.post_window.blog() === "xenix") {
 }
 ```
 
-<a name="pw_open" href="XKit.interface.md#pw_open">#</a> XKit.interface.post_window.**open**()
+XKit.interface.post_window.**open**()
 
 Returns `true` if the post window is still open.
 
-<a name="pw_switch_blog" href="XKit.interface.md#pw_switch_blog">#</a> XKit.interface.post_window.**switch_blog**(_url_)
+XKit.interface.post_window.**switch_blog**(_url_)
 
 Changes blog to specified username. Returns `true` on success.
 
@@ -245,7 +245,7 @@ Example usage:
 XKit.interface.post_window.switch_blog("xkit-extension");
 ```
 
-<a name="pw_type" href="XKit.interface.md#pw_type">#</a> XKit.interface.post_window.**type**()
+XKit.interface.post_window.**type**()
 
 Returns an object containing post type information, with the following boolean properties:
 * text
@@ -266,7 +266,7 @@ if (post_type.audio) {
 }
 ```
 
-<a name="pw_origin" href="XKit.interface.md#pw_origin">#</a> XKit.interface.post_window.**origin**()
+XKit.interface.post_window.**origin**()
 
 Returns an object that allows you to check if the user is creating a new post or reblogging one.
 
@@ -282,7 +282,7 @@ if (origin.is_original) {
 
 ## User Information
 
-<a name="user" href="XKit.interface.md#user">#</a> XKit.interface.**user**()
+XKit.interface.**user**()
 
 Returns data about the current blog selected:
 * `posts`: Number of posts
@@ -299,7 +299,7 @@ alert("You have " + user.followers + " followers! Congrats!");
 
 ## Page
 
-<a name="where" href="XKit.interface.md#where">#</a> XKit.interface.**where**()
+XKit.interface.**where**()
 
 Returns information about which page the user is on:
 * `dashboard`: `true` if user is in dashboard
@@ -316,7 +316,7 @@ if (XKit.interface.where().dashboard === true) {
 
 ## Fetching and Submitting
 
-<a name="fetch" href="XKit.interface.md#fetch">#</a> XKit.interface.**fetch**(_post_, _callback_, _reblog_mode_)
+XKit.interface.**fetch**(_post_, _callback_, _reblog_mode_)
 
 Makes a request to the Tumblr server to return their post object. `post` must be the result you get from `XKit.interface.post()` or `XKit.interface.find_post()`.
 When it's done, the callback will be called with the data or status information. `reblog_mode` **must be set to true** for posts not owned by the user.
@@ -339,7 +339,7 @@ if (!post.error) {
 
 ## Other
 
-<a name="revision" href="XKit.interface.md#revision">#</a> XKit.interface.**revision**()
+XKit.interface.**revision**()
 
 Returns an integer with the Interface version.
 
