@@ -1,46 +1,71 @@
-Store permanent data on user's computer.  
-Note that the user can erase this by clicking on Reset Settings on XKit Control Panel.
+`XKit.storage`: store and retrieve information.
 
-## Information + Tips
-* Each extension can store only up to 150kb data.
-* If your extension exceeds that, XKit will warn the user and let them erase your storage, annoying you and the user.
-* Never, ever piggyback on another extension's storage area. Always use your extension_id.
+> :warning: **Note**: the user can erase an extension's storage by clicking on Reset Settings in the XKit Control Panel.
 
 ## Methods
 
-### size(extension_id)
-Returns the size of stored data by extension_id
+XKit.storage.**set**(_extension_id_, _key_, _value_)
 
-### quota(extension_id)
-Returns the storage space left for the extension
-
-### get(extension_id, key, default_value)
-Retrieves `key` from storage. If nothing is found, return `default_value`
-
-### set(extension_id, key, value)
 Sets `key` to `value`. Returns `true` on success.
 
-### get_all(extension_id)
-Returns everything stored in the storage area as an object.
+Example usage:
 
-### clear(extension_id)
-Clear storage area for extension_id
+```javascript
+XKit.storage.set("my_extension", "name", "xenixlet");
+```
 
-## Usage Example
+XKit.storage.**get**(_extension_id_, _key_, _default_value_)
 
-	// Set a value.
-	XKit.storage.set("my_extension","name","xenixlet");
-	
-	// Retrieve it.
-	var my_name = XKit.storage.get("my_extension","name","");
-	if (my_name !== "") {
-		alert("Your name is " + my_name);	
-	}
-	
-	// Check the quota.
-	if (XKit.storage.quota("my_extension") >= 300) {
-		// Store a 300-character data here!	
-	} else {
-		// Clear the storage.
-		XKit.storage.clear("my_extension");
-	}
+Retrieves the value of `key` from storage. If nothing is found, returns `default_value`.
+
+Example usage:
+
+```javascript
+var my_name = XKit.storage.get("my_extension", "name", "");
+if (my_name !== "") {
+    alert("Your name is " + my_name);
+}
+```
+
+XKit.storage.**get_all**(_extension_id_)
+
+Returns everything stored in `extension_id` storage area as an object.
+
+XKit.storage.**remove**(_extension_id_, _key_)
+
+Removes `key` from storage. Returns `true` on success.
+
+Example usage:
+
+```javascript
+XKit.storage.remove("my_extension", "name");
+```
+
+XKit.storage.**size**(_extension_id_)
+
+Returns the size of data stored by `extension_id`.
+
+XKit.storage.**quota**(_extension_id_)
+
+Returns the storage space left for `extension_id`.
+
+Example usage:
+
+```javascript
+if (XKit.storage.quota("my_extension") >= 300) {
+    // Store a 300-character data here!
+} else {
+    // Clear the storage
+    XKit.storage.clear("my_extension");
+}
+```
+
+XKit.storage.**clear**(_extension_id_)
+
+Clear storage area for `extension_id`.
+
+## Tips
+
+* Each extension can store only up to 150kb data.
+* If your extension exceeds the storage limit, XKit will warn the user and let them erase your storage, annoying you and the user.
+* Never, _ever_ piggyback on another extension's storage area. Always use your unique `extension_id`.

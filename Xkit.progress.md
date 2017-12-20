@@ -1,18 +1,23 @@
-Add a progress bar to one of your DIVs or windows.
+`XKit.progress`: manipulate progress bars.
 
 ## Methods
 
-### add(id)
-Set id to something random and it will return a string containing the HTML code you should be using.
+XKit.progress.**add**(_id_)
 
-### value(id, value)
-Set the "progress" of the progress bar. Value is a number between 0 and 100.
+Set `id` to something random and it will return a string containing the HTML code you should be using.
 
-## Usage Example
+XKit.progress.**value**(_id_, _value_)
 
-	var m_progress = XKit.progress.add("my-extension-progress-bar");
-	XKit.window.show("Wait, please!","Installing something. " + m_progress, "info");
-	XKit.progress.value("my-extension-progress-bar", 50);
-	
+Set the progress of the bar. `value` is an integer between 0 and 100.
+
+## Usage
+
+```javascript
+var progress = XKit.progress.add("my-extension-progress-bar");
+XKit.window.show("Wait, please!","Installing something. " + progress, "info");
+XKit.progress.value("my-extension-progress-bar", 50);
+```
+
 ## Tips
-* Add a prefix to all your `id`s.
+
+* Add an extension prefix to all your `id`s.
