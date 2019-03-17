@@ -2,7 +2,7 @@
 
 ## Methods
 
-XKit.post_listener.**add**(_extension_id_, _func_)
+<a id="add" href="#add">#</a> XKit.post_listener.**add**(_extension_id_, _func_)
 
 Adds `func` to the extension's callback list.
 
@@ -12,7 +12,7 @@ Example usage:
 XKit.post_listener.add("my_extension", XKit.extensions.my_extension.to_be_called);
 ```
 
-XKit.post_listener.**remove**(_extension_id_, _func_)
+<a id="remove" href="#remove">#</a> XKit.post_listener.**remove**(_extension_id_, _func_)
 
 Removes `func` from the extension's callback list, or clears it if no function is specified.
 
